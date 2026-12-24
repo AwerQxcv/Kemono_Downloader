@@ -8,9 +8,12 @@ cd /d "%~dp0"
 for /f %%i in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd_HHmmss"') do set STAMP=%%i
 if not exist release mkdir release
 
-rem 애드온에 필요한 파일만 압축 (deploy.sh, deploy.bat, .github, README 등은 제외)
-set FILES=Kemono_Downloader.js event_page.js manifest.json LICENSE icon.svg _locales
-for %%f in (popup.* settings.* update-notes.* icon_*.png) do set FILES=!FILES! %%f
+rem 압축할 파일은 package-files.txt에서 읽음 (deploy.sh와 같은 목록. #으로 시작하는 줄과 빈 줄은 무시)
+rem tar -T는 glob을 펼치지 않으므로 for로 popup.* / icon_*.png 같은 패턴을 파일 이름으로 바꿔서 넘김
+set FILES=
+for /f "usebackq eol=# delims=" %%l in ("package-files.txt") do (
+  for %%f in (%%l) do set FILES=!FILES! %%f
+)
 
 tar -a -c -f "release\%STAMP%.zip" %FILES%
 if errorlevel 1 (

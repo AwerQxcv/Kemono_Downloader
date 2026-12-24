@@ -5,11 +5,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" type="text/css" href="settings.css">
+  <script src="shared.js" defer></script>
   <script src="settings.js" defer></script>
 </head>
 
 <body>
   <div class="container">
+
+    <!-- 탭: 설정 / 다운로드 기록 (다운로드 기록은 settings.js의 "다운로드 기록 탭" 참고) -->
+    <nav class="tab-bar" role="tablist">
+      <button type="button" id="tabBtnSettings" class="tab-btn active" role="tab" aria-selected="true" data-tab="tabSettings" data-l10n-id="tab_settings">Settings</button>
+      <button type="button" id="tabBtnHistory" class="tab-btn" role="tab" aria-selected="false" data-tab="tabHistory" data-l10n-id="tab_history">Download history</button>
+    </nav>
+
+    <div id="tabSettings" class="tab-panel">
 
     <!-- 0. 업데이트 노트 -->
     <section class="card">
@@ -49,6 +58,18 @@
           <span class="checkmark"></span>
           <span data-l10n-id="options_skip_kemono_origin">Don't download kemono-origin files as originals</span>
         </label>
+
+        <label id="lblSkipPreviewOnly" class="checkbox-item" for="cbSkipPreviewOnly">
+          <input type="checkbox" id="cbSkipPreviewOnly" name="cbSkipPreviewOnly">
+          <span class="checkmark"></span>
+          <span data-l10n-id="options_skip_preview_only">If the original file can't be downloaded, skip it instead of saving the thumbnail</span>
+        </label>
+
+        <label id="lblEraseDownloadList" class="checkbox-item" for="cbEraseDownloadList">
+          <input type="checkbox" id="cbEraseDownloadList" name="cbEraseDownloadList">
+          <span class="checkmark"></span>
+          <span data-l10n-id="options_erase_download_list">Remove finished downloads from the browser's download list</span>
+        </label>
       </div>
       <div class="input-group">
         <label id="lblRetryCount" for="numRetryCount" data-l10n-id="options_retry_count">Maximum retry count</label>
@@ -74,7 +95,6 @@
         <select id="selSkipDownloaded">
           <option value="off" data-l10n-id="options_skip_off">Off (download every file again)</option>
           <option value="record" data-l10n-id="options_skip_record">Use the extension's own record</option>
-          <option value="history" data-l10n-id="options_skip_history">Use the browser download history</option>
         </select>
       </div>
     </section>
@@ -124,6 +144,19 @@
       <button id="exportDownloadHistory" class="btn secondary" data-l10n-id="options_export_download_history">Export downloaded file history</button>
       <button id="importDownloadHistory" class="btn secondary" data-l10n-id="options_import_download_history">Import downloaded file history</button>
       <input type="file" id="importDownloadHistoryFile" accept=".json,application/json" hidden>
+      </div>
+      <div>
+      <label for="txtClearCreator" data-l10n-id="options_clear_creator_label">Delete one creator's download history</label>
+      <input id="txtClearCreator" placeholder="https://kemono.cr/fanbox/user/12345 or fanbox/12345" autocomplete="off">
+      <button id="clearCreatorHistory" class="btn danger" data-l10n-id="options_clear_creator_button">Delete this creator's history</button>
+      <p class="help" data-l10n-id="options_clear_creator_help">Removes the creator's post records and file records. Old-format file records are not linked to a creator unless they were migrated.</p>
+      </div>
+      <div>
+      <!-- 기록 이전 (예전 형식 파일 기록 → 새 형식). settings.js / event_page.js의 "기록 이전" 참고 -->
+      <button id="migrateRecords" class="btn secondary" data-l10n-id="options_migrate_records">Migrate records to the new format</button>
+      <p id="migrationStatusText" class="help" hidden></p>
+      <p id="migrationLegacyHint" class="help" hidden></p>
+      <p class="help" data-l10n-id="options_migrate_records_help">Converts old file records (keyed by save path) to the new format by reloading each recorded post from the site.</p>
       </div>
     </section>
 
@@ -312,6 +345,38 @@
         </table>
       </div>
     </section>
+    </div>
+
+    <!-- 다운로드 기록 탭: 작가별 표 (settings.js가 열 때 만듦) -->
+    <div id="tabHistory" class="tab-panel" hidden>
+      <section class="card">
+        <div class="history-toolbar">
+          <input type="search" id="historySearch" class="history-search" placeholder="Search by ID, platform or name" autocomplete="off">
+          <button type="button" id="historyCheckNew" class="btn secondary" data-l10n-id="history_check_new">Check for new posts</button>
+        </div>
+        <p id="historySummary" class="help"></p>
+        <p id="historyCheckStatus" class="help" hidden></p>
+        <div class="history-table-wrap">
+          <table id="historyTable" class="history-table">
+            <thead>
+              <tr>
+                <th class="col-toggle"></th>
+                <th class="sortable" data-sort="id" data-l10n-id="history_col_id">Creator ID</th>
+                <th class="sortable" data-sort="service" data-l10n-id="history_col_service">Platform</th>
+                <th class="sortable" data-sort="name" data-l10n-id="history_col_name">Name</th>
+                <th class="sortable col-status" data-sort="status" data-l10n-id="history_col_status">Status</th>
+                <th class="sortable num" data-sort="new" data-l10n-id="history_col_new">New posts</th>
+                <th data-l10n-id="history_col_filter">Filter words</th>
+                <th class="sortable" data-sort="last" data-l10n-id="history_col_last">Last download</th>
+                <th class="col-delete"></th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+        <p id="historyEmpty" class="help" hidden></p>
+      </section>
+    </div>
   </div>
 </body>
 

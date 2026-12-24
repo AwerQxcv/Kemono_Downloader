@@ -1,20 +1,4 @@
-function localizeHtmlPage() {
-  // data-l10n-id 속성을 가진 모든 요소를 찾습니다.
-  const localizableElements = document.querySelectorAll('[data-l10n-id]');
-
-  localizableElements.forEach(elem => {
-    // data-l10n-id 속성 값을 가져옵니다 (이것이 messages.json의 key가 됩니다).
-    const messageKey = elem.getAttribute('data-l10n-id');
-    if (messageKey) {
-      // chrome.i18n.getMessage API를 사용하여 브라우저 언어에 맞는 텍스트를 가져옵니다.
-      const message = chrome.i18n.getMessage(messageKey);
-      if (message) {
-        elem.textContent = message;
-      }
-    }
-  });
-}
-
+// localizeHtmlPage는 shared.js에 있음 (popup.html에서 먼저 불러옴)
 document.addEventListener('DOMContentLoaded', () => {
   localizeHtmlPage();
   const settingsBtn = document.getElementById('open-settings');
@@ -23,7 +7,9 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // When page opened, data is loaded from storage in checkbox
-chrome.storage.local.get(null, (data) => {
+// 다운로드 기록(f:/p:)이 많아도 팝업이 느려지지 않도록 체크박스 키만 읽음
+const checkboxIds = Array.from(document.querySelectorAll('input[type="checkbox"]'), (cb) => cb.id);
+chrome.storage.local.get(checkboxIds, (data) => {
   document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
     if (data[cb.id] !== undefined) {
       cb.checked = data[cb.id];

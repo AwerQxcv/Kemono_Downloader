@@ -7,7 +7,7 @@ name: Compress to zip
 on:
   push:
     branches:
-      - master
+      - main
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
@@ -22,7 +22,7 @@ jobs:
       - name: compressing zip
         run: bash ./deploy.sh
       - name: my-artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           path: ./release/*.zip
           name: release.zip

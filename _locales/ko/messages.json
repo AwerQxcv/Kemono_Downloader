@@ -13,6 +13,9 @@
     "message": "해당 페이지를 저장",
     "description": "이하 settings.html용"
   },
+  "context_menu_redownload": {
+    "message": "이 게시글 다시 받기 (받은 기록 무시)"
+  },
   "open_update_notes": {
     "message": "업데이트 내역 보기"
   },
@@ -30,6 +33,9 @@
   },
   "options_skip_kemono_origin": {
     "message": "kemono에서 가져온 파일은 원본으로 받지 않음"
+  },
+  "options_skip_preview_only": {
+    "message": "원본을 받을 수 없는 파일은 썸네일로 받지 않고 건너뛰기"
   },
   "options_download_path": {
     "message": "다운로드 경로 설정"
@@ -176,6 +182,15 @@
   "help_skip_kemono_origin": {
     "message": "pawchive에서 kemono로부터 가져온 파일(origin: kemono)은 kemono 파일 서버가 닫혀 있어 원본 다운로드가 거의 항상 실패합니다.<ul><li><b>활성화</b> - 이미지는 미리보기(썸네일)로 받고, 그 밖의 파일은 건너뜁니다.</li><li><b>비활성화</b> - kemono 파일 서버가 다시 열렸다면 끄고 원본으로 받습니다.</li></ul>"
   },
+  "help_skip_preview_only": {
+    "message": "켜면 원본을 받을 수 없는 파일(사이트에 미리보기만 있거나, kemono 파일 서버가 닫혀 있을 때 kemono에서 가져온 이미지)을 미리보기(썸네일)로 받지 않고 건너뜁니다. 건너뛴 개수는 알림으로 표시됩니다."
+  },
+  "options_erase_download_list": {
+    "message": "받은 파일을 브라우저 다운로드 목록에서 지우기"
+  },
+  "help_erase_download_list": {
+    "message": "켜면 받기에 성공한 파일을 바로 Firefox 다운로드 목록(라이브러리)에서 지웁니다. 디스크의 파일은 그대로 남습니다. 일괄 다운로드로 목록이 가득 차는 것을 막을 때 쓰세요. 건너뛰기는 확장 프로그램의 기록을 쓰므로 영향이 없습니다."
+  },
   "help_base_path": {
     "message": "파일이 다운로드 될 기본 경로를 지정합니다.<br/>\"브라우저 기본 경로\"+\"기본 다운로드 경로\"+\"~파일 경로\" 순으로 경로가 지정되며, 폴더 구분은 '/' 를 사용합니다.<br/>해당 매크로에는 <u>일반 매크로</u>와 <u>시간 매크로</u>만을 사용해주세요."
   },
@@ -227,11 +242,71 @@
   "update_notes_changes": {
     "message": "변경사항"
   },
-  "update_notes_new": {
-    "message": "새로운 기능"
+  "update_notes_v134_pages_title": {
+    "message": "작가 다운로드할 페이지 선택"
   },
-  "update_notes_imp": {
-    "message": "개선된 기능"
+  "update_notes_v134_pages_desc": {
+    "message": "작가 페이지에서 다운로드를 시작하면 받을 페이지를 고를 수 있습니다. 현재 페이지(안내창에 번호가 표시됩니다)나 원하는 페이지 번호·범위(예: 1,3-5)를 입력하세요. 비워 두면 모든 페이지를 받습니다."
+  },
+  "update_notes_v134_skippreview_title": {
+    "message": "원본을 받을 수 없는 파일 건너뛰기 옵션"
+  },
+  "update_notes_v134_skippreview_desc": {
+    "message": "새 옵션 \"원본을 받을 수 없는 파일은 썸네일로 받지 않고 건너뛰기\"(기본은 꺼짐)를 켜면 미리보기만 있는 파일을 썸네일로 저장하지 않고 건너뜁니다. 게시글에 이런 파일만 남으면 게시글 전체를 건너뛰어 폴더도 텍스트 파일도 만들지 않습니다."
+  },
+  "update_notes_v134_redownload_title": {
+    "message": "게시글 \"이 게시글 다시 받기\" 메뉴"
+  },
+  "update_notes_v134_redownload_desc": {
+    "message": "게시글 페이지의 우클릭 메뉴에 \"이 게시글 다시 받기\"가 추가되었습니다. 건너뛰기 기록을 무시하고 해당 게시글을 처음부터 다시 받습니다."
+  },
+  "update_notes_v134_clearrec_title": {
+    "message": "작가별 다운로드 기록 삭제"
+  },
+  "update_notes_v134_clearrec_desc": {
+    "message": "작가·게시글 페이지의 우클릭 메뉴에 \"이 작가의 다운로드 기록 삭제\"가 추가되었습니다. 설정 페이지에서도 작가 주소나 service/id를 붙여 넣어 그 작가의 기록만 지울 수 있습니다."
+  },
+  "update_notes_v134_histtab_title": {
+    "message": "설정에 \"다운로드 기록\" 탭 추가"
+  },
+  "update_notes_v134_histtab_desc": {
+    "message": "작가별 표로 기록을 볼 수 있습니다(ID, 플랫폼, 이름, 상태 아이콘, 새 글 표시, 마지막 다운로드, 제외 키워드, 삭제). ▶를 누르면 그 작가의 게시글(ID 링크, 제목, 상태, 날짜, 파일 수)이 펼쳐지고, 검색과 정렬도 지원합니다. \"새 글 확인\" 버튼은 모든 작가의 새 글을 확인하며, 작가가 받았던 사이트를 먼저, 그다음 kemono.cr → pawchive.st → pawchive.pw 순으로 시도합니다."
+  },
+  "update_notes_v134_badges_title": {
+    "message": "작가 목록에 다운로드 상태 배지 표시"
+  },
+  "update_notes_v134_badges_desc": {
+    "message": "사이트의 작가 목록·검색·즐겨찾기 화면에서 다운로드한 작가에 배지가 붙습니다. ✓는 모두 완료, ⚠는 일부만 완료, ✕는 실패가 있음을 뜻합니다. 마지막 다운로드 이후 새 글이 있으면 파란 ●가 함께 표시됩니다(제외 키워드에 걸리는 글은 세지 않습니다)."
+  },
+  "update_notes_v134_creatorwords_title": {
+    "message": "작가별 제외 키워드"
+  },
+  "update_notes_v134_creatorwords_desc": {
+    "message": "작가 일괄 다운로드 안내창에 그 작가에게 저장된 제외 키워드가 미리 채워지며(없으면 전체 설정의 키워드), 입력한 키워드는 그 작가용으로 저장됩니다. \"다운로드 기록\" 탭에서도 수정할 수 있습니다."
+  },
+  "update_notes_v134_recordfmt_title": {
+    "message": "건너뛰기 기록 형식 변경"
+  },
+  "update_notes_v134_recordfmt_desc": {
+    "message": "기록이 저장 경로 대신 게시글과 파일 ID로 저장되어, 경로 설정을 바꿔도 기록이 유지되고 저장 용량도 크게 줄었습니다. 예전 기록도 계속 동작하며, 설정의 \"기록 이전 (새 형식으로)\" 버튼으로 새 형식으로 바꿀 수 있습니다. 이 작업은 각 게시글을 사이트에서 다시 읽어 오므로 시간이 걸릴 수 있고, 중단했다가 이어서 할 수 있습니다."
+  },
+  "update_notes_v134_histmode_title": {
+    "message": "\"브라우저 다운로드 기록\" 건너뛰기 방식 제거"
+  },
+  "update_notes_v134_histmode_desc": {
+    "message": "이 방식은 삭제되어 \"확장 프로그램의 기록 사용\"으로 자동 전환됩니다. 기록 이전 시 Firefox 다운로드 목록에 남아 있는 파일도 함께 가져옵니다. 새 옵션 \"받은 파일을 브라우저 다운로드 목록에서 지우기\"(기본은 꺼짐)를 켜면 완료된 다운로드를 Firefox 다운로드 목록에서 지웁니다(파일은 그대로 남습니다). 기록 이전을 마친 뒤에 켜는 것을 권장합니다."
+  },
+  "update_notes_v134_faster_title": {
+    "message": "더 빠르고 가벼워졌습니다"
+  },
+  "update_notes_v134_faster_desc": {
+    "message": "진행 상황을 주기적으로 묻는 대신 백그라운드가 알려 주고, 작가 일괄 다운로드에서는 다음 게시글 정보를 미리 불러옵니다. 게시글과 작가 정보 요청을 동시에 보내고 저장소 읽기도 줄였습니다. 또한 작가 일괄 다운로드 중에도 단일 게시글을 따로 받을 수 있습니다."
+  },
+  "update_notes_v134_leaks_title": {
+    "message": "임시 파일 주소 누수와 진행이 멈추는 문제 수정"
+  },
+  "update_notes_v134_leaks_desc": {
+    "message": "텍스트 파일용 임시 주소가 해제되지 않던 문제, 탭을 닫으면 배치가 끝나지 않던 문제, 그 밖에 진행 표시가 멈춰 있던 여러 경우를 수정했습니다."
   },
   "update_notes_v133_preview_title": {
     "message": "원본을 받을 수 없는 파일은 미리보기 이미지로 다운로드"
@@ -463,8 +538,17 @@
   "button_close": {
     "message": "닫기"
   },
+  "prompt_creator_pages": {
+    "message": "다운로드할 페이지 번호를 입력하세요. 비워 두면 모든 페이지를 받습니다.\n예: 3 / 1-5 / 2, 4, 7-9\n지금 보고 있는 페이지는 $1페이지입니다."
+  },
+  "prompt_creator_pages_invalid": {
+    "message": "페이지 번호를 읽을 수 없습니다. 1 이상의 숫자와 범위(1-5)만 입력할 수 있으며, 한 번에 최대 $1페이지까지 받을 수 있습니다."
+  },
+  "prompt_creator_selected_pages": {
+    "message": "선택한 페이지: $1"
+  },
   "prompt_creator_exclude": {
-    "message": "이 작가의 게시글 $1개를 다운로드합니다.\n제목에 아래 키워드가 들어간 게시글은 받지 않습니다. 여러 개는 쉼표(,)로 구분하고, 비워 두면 모두 받습니다. (예: WIP, 진행중)"
+    "message": "이 작가의 게시글 $1개를 다운로드합니다.\n제목에 아래 키워드가 들어간 게시글은 받지 않습니다. 여러 개는 쉼표(,)로 구분하고, 비워 두면 모두 받습니다. (예: WIP, 진행중)\n입력한 단어는 이 작가의 필터 단어로 저장됩니다."
   },
   "notify_creator_navigation": {
     "message": "다운로드 중에도 사이트 안에서 다른 페이지로 이동할 수 있습니다. 탭을 닫거나 새로고침하면 아직 시작하지 않은 게시글은 받지 않습니다."
@@ -516,6 +600,12 @@
   },
   "notify_kemono_skipped_count": {
     "message": "건너뛴 kemono 파일 $1개"
+  },
+  "notify_preview_skipped_body": {
+    "message": "원본을 받을 수 없는 파일은 썸네일로 받지 않고 건너뛰었습니다."
+  },
+  "notify_preview_skipped_count": {
+    "message": "건너뛴 파일(원본 없음) $1개"
   },
   "notify_preview_only_once": {
     "message": "이유마다 이번 일괄 다운로드에서 한 번만 표시됩니다."
@@ -571,11 +661,8 @@
   "options_skip_record": {
     "message": "확장 프로그램의 기록 사용"
   },
-  "options_skip_history": {
-    "message": "브라우저 다운로드 기록 사용"
-  },
   "help_skip_downloaded": {
-    "message": "다시 다운로드할 때 이미 받은 파일을 건너뜁니다.<ul><li><b>확장 프로그램의 기록</b>: 확장 프로그램이 저장에 성공한 파일을 기억합니다 (실패한 파일은 기록에서 지워집니다). 브라우저 다운로드 목록을 지워도 유지되지만, 직접 삭제한 파일도 계속 건너뛰므로 필요하면 아래에서 기록을 지우세요.</li><li><b>브라우저 다운로드 기록</b>: 브라우저 다운로드 목록에서 같은 파일 이름으로 완료되었고 디스크에 파일이 남아 있는 항목을 찾습니다. 삭제한 파일은 다시 받지만, 브라우저 다운로드 목록을 지우면 모두 다시 받습니다.</li></ul>"
+    "message": "다시 다운로드할 때 확장 프로그램의 기록을 보고 이미 받은 파일을 건너뜁니다. 확장 프로그램은 저장에 성공한 파일을 게시글과 서버 파일 기준으로 기억하므로(실패한 파일은 기록에서 지워집니다), 저장 경로 설정을 바꾸거나 브라우저 다운로드 목록을 지워도 계속 건너뜁니다. 직접 삭제한 파일도 계속 건너뛰므로 필요하면 아래에서 기록을 지우세요.<br>예전의 <b>브라우저 다운로드 기록</b> 방식은 없어졌고 확장 프로그램의 기록을 씁니다. 브라우저 다운로드 목록의 내용을 기록으로 옮기려면 아래의 <b>기록 이전 (새 형식으로)</b>을 실행하세요."
   },
   "options_clear_download_history": {
     "message": "받은 파일 기록 지우기"
@@ -606,5 +693,206 @@
   },
   "status_post_failed": {
     "message": "다운로드 실패"
+  },
+  "status_creator_summary": {
+    "message": "완료: $1 · 일부 실패: $2 · 실패: $3 · 마지막 다운로드: $4"
+  },
+  "status_creator_new": {
+    "message": "새 게시글 $1개 (마지막 다운로드 이후)"
+  },
+  "context_menu_clear_creator": {
+    "message": "이 작가의 다운로드 기록 삭제"
+  },
+  "confirm_clear_creator": {
+    "message": "$1의 다운로드 기록을 삭제할까요?\n\n게시글 기록: $2개\n이 작가의 파일 기록도 함께 삭제됩니다. 이전하지 않은 예전 형식의 파일 기록은 작가와 연결되어 있지 않아 남습니다."
+  },
+  "notify_clear_creator_done": {
+    "message": "$1의 기록을 삭제했습니다: 게시글 기록 $2개, 파일 기록 $3개."
+  },
+  "notify_clear_creator_failed": {
+    "message": "작가의 기록을 삭제하지 못했습니다."
+  },
+  "notify_clear_creator_invalid": {
+    "message": "작가 주소(kemono.cr, pawchive.st, pawchive.pw) 또는 \"service/user\"를 입력하세요."
+  },
+  "options_clear_creator_label": {
+    "message": "작가 한 명의 다운로드 기록 삭제"
+  },
+  "options_clear_creator_button": {
+    "message": "이 작가의 기록 삭제"
+  },
+  "options_clear_creator_help": {
+    "message": "작가의 게시글 기록과 파일 기록을 삭제합니다. 예전 버전이 남긴 예전 형식의 파일 기록은 이전하지 않았으면 작가와 연결되어 있지 않으므로, 먼저 \"기록 이전 (새 형식으로)\"을 실행하거나 \"받은 파일 기록 지우기\"로 모두 삭제하세요."
+  },
+  "options_migrate_records": {
+    "message": "기록 이전 (새 형식으로)"
+  },
+  "options_migrate_records_cancel": {
+    "message": "기록 이전 멈추기"
+  },
+  "options_migrate_records_help": {
+    "message": "예전 버전이 남긴 파일 기록은 저장 경로 기준이라 경로 설정을 바꾸면 맞지 않고, 작가별로 지울 수도 없습니다. 기록 이전은 kemono.cr / pawchive 탭을 쓰거나 새로 열어, 게시글 기록이 있는 게시글을 사이트에서 하나씩 불러오고(초당 약 3개) 지금 설정으로 파일마다 저장 경로를 다시 만든 뒤, 일치하는 예전 기록과 브라우저 다운로드 목록에 남아 있는 완료된 다운로드를 새 형식으로 바꿉니다. 일치한 예전 기록은 끝날 때 지우고, 나머지는 그대로 두어 건너뛰기에 계속 씁니다. 게시글 기록이 없는 게시글이나, 받은 뒤 경로 설정을 바꾼 게시글은 일치시킬 수 없습니다. 언제든 멈추고 나중에 이어서 할 수 있습니다."
+  },
+  "options_migration_legacy_hint": {
+    "message": "예전 형식의 파일 기록이 $1개 있습니다. \"기록 이전 (새 형식으로)\"을 실행해 새 형식으로 바꾸세요."
+  },
+  "options_migration_state_running": {
+    "message": "기록 이전 중…"
+  },
+  "options_migration_state_done": {
+    "message": "기록 이전 완료"
+  },
+  "options_migration_state_paused": {
+    "message": "기록 이전 멈춤"
+  },
+  "options_migration_state_cancelled": {
+    "message": "기록 이전 중단됨"
+  },
+  "options_migration_state_error": {
+    "message": "기록 이전을 시작하지 못함"
+  },
+  "options_migration_error_no_posts": {
+    "message": "이전할 게시글 기록이 없습니다."
+  },
+  "options_migration_error_no_tab": {
+    "message": "kemono.cr 탭을 열지 못했습니다. kemono.cr, pawchive.st, pawchive.pw 중 하나를 열고 다시 시도하세요."
+  },
+  "notify_migration_starting": {
+    "message": "기록 이전 준비 중…"
+  },
+  "notify_migration_progress": {
+    "message": "기록 이전 중 $1/$2 · 일치 $3"
+  },
+  "notify_migration_finishing": {
+    "message": "기록 이전 마무리 중…"
+  },
+  "notify_migration_busy": {
+    "message": "다른 탭에서 이미 기록 이전이 진행 중입니다."
+  },
+  "notify_migration_failed_title": {
+    "message": "기록 이전 실패"
+  },
+  "notify_migration_stats": {
+    "message": "게시글 $1/$2 · 일치한 파일 $3 · 새 기록 $4 · 지운 예전 기록 $5 · 찾을 수 없는 게시글 $6 · 실패 $7"
+  },
+  "notify_migration_done_title": {
+    "message": "기록 이전 완료"
+  },
+  "notify_migration_cancelled_title": {
+    "message": "기록 이전 중단"
+  },
+  "notify_migration_paused_title": {
+    "message": "기록 이전 멈춤"
+  },
+  "notify_migration_resume_hint": {
+    "message": "설정에서 \"기록 이전 (새 형식으로)\"을 다시 누르면 멈춘 곳부터 이어서 합니다."
+  },
+  "tab_settings": {
+    "message": "설정"
+  },
+  "tab_history": {
+    "message": "다운로드 기록"
+  },
+  "history_summary": {
+    "message": "작가 $1명 · 게시물 $2개 · 파일 기록 $3개 · 예전 형식 파일 기록 $4개"
+  },
+  "history_search_placeholder": {
+    "message": "ID, 플랫폼, 작가명으로 검색"
+  },
+  "history_check_new": {
+    "message": "새 글 확인"
+  },
+  "history_check_cancel": {
+    "message": "확인 중지"
+  },
+  "history_check_progress": {
+    "message": "새 글 확인 중… $1 / $2"
+  },
+  "history_check_done": {
+    "message": "새 글 확인 완료: $2명 중 $1명 확인, 새 글 있음 $3명, 실패 $4명"
+  },
+  "history_check_stopped": {
+    "message": "새 글 확인 중지: $2명 중 $1명 확인, 새 글 있음 $3명, 실패 $4명"
+  },
+  "history_col_id": {
+    "message": "작가 ID"
+  },
+  "history_col_service": {
+    "message": "활동 플랫폼"
+  },
+  "history_col_name": {
+    "message": "작가명"
+  },
+  "history_col_status": {
+    "message": "상태"
+  },
+  "history_col_new": {
+    "message": "새 글"
+  },
+  "history_col_filter": {
+    "message": "필터 단어"
+  },
+  "history_col_last": {
+    "message": "마지막 다운로드 일자"
+  },
+  "history_delete": {
+    "message": "삭제"
+  },
+  "history_toggle": {
+    "message": "게시물 목록 열기/닫기"
+  },
+  "history_empty": {
+    "message": "다운로드 기록이 없습니다."
+  },
+  "history_no_match": {
+    "message": "검색 결과가 없습니다."
+  },
+  "history_new_unknown": {
+    "message": "아직 확인하지 않았거나, 확인한 뒤에 다시 받았거나 필터 단어가 바뀌었습니다. \"새 글 확인\"을 누르세요."
+  },
+  "history_new_checked": {
+    "message": "받은 기록이 없고, 마지막 다운로드 뒤에 올라왔고, 필터 단어에 걸리지 않는 게시글 수 (최신 50개 기준). 확인: $1"
+  },
+  "history_filter_edit": {
+    "message": "필터 단어 고치기"
+  },
+  "history_filter_reset": {
+    "message": "이 작가의 단어를 지우고 기본 단어 사용"
+  },
+  "history_filter_default": {
+    "message": "이 작가의 단어가 없어 기본 단어(새 작가를 받을 때 마지막으로 입력한 단어)를 씁니다."
+  },
+  "history_filter_none": {
+    "message": "(없음)"
+  },
+  "history_filter_prompt": {
+    "message": "$1의 필터 단어\n제목에 이 단어가 들어간 게시글은 작가 일괄 다운로드에서 받지 않고, 새 글로도 세지 않습니다. 여러 개는 쉼표(,)로 구분하고, 비워 두면 거르지 않습니다."
+  },
+  "history_post_id": {
+    "message": "게시물 ID"
+  },
+  "history_post_title": {
+    "message": "제목"
+  },
+  "history_post_status": {
+    "message": "상태"
+  },
+  "history_post_date": {
+    "message": "일자"
+  },
+  "history_post_files": {
+    "message": "파일 기록 수"
+  },
+  "history_status_complete": {
+    "message": "완료"
+  },
+  "history_status_partial": {
+    "message": "일부 완료"
+  },
+  "history_status_failed": {
+    "message": "실패"
+  },
+  "history_show_more": {
+    "message": "더 보기 ($1개 남음)"
   }
 }
