@@ -27,6 +27,44 @@ body {
     margin: 0 auto;
 }
 
+/* 다운로드 기록 탭은 표가 넓으므로 더 넓게 */
+body.history-active .container {
+    max-width: 1200px;
+}
+
+/* 탭 */
+.tab-bar {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.tab-btn {
+    padding: 8px 18px;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    background: none;
+    color: var(--text-color);
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.tab-btn:hover {
+    background-color: var(--hover-color);
+}
+
+.tab-btn.active {
+    border-bottom-color: var(--accent-color);
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+.tab-panel[hidden] {
+    display: none;
+}
+
 /* 카드 스타일 */
 .card {
     background-color: var(--card-bg);
@@ -52,6 +90,159 @@ h4 {
     margin-bottom: 15px;
     font-size: 18px;
     color: #2c3e50;
+}
+
+/* 다운로드 기록 탭 */
+.history-toolbar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.history-search {
+    flex: 1;
+    padding: 6px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+.history-table-wrap {
+    overflow-x: auto;
+}
+
+.history-table,
+.history-posts {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.history-table th,
+.history-table td,
+.history-posts th,
+.history-posts td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.history-table thead th {
+    background-color: var(--bg-color);
+    white-space: nowrap;
+}
+
+.history-table th.sortable {
+    cursor: pointer;
+    user-select: none;
+}
+
+.history-table th.sortable:hover {
+    background-color: var(--hover-color);
+}
+
+.history-table th.sorted-asc::after {
+    content: " ▲";
+    font-size: 10px;
+}
+
+.history-table th.sorted-desc::after {
+    content: " ▼";
+    font-size: 10px;
+}
+
+.history-table .num,
+.history-posts .num {
+    text-align: right;
+}
+
+.history-table .col-toggle {
+    width: 28px;
+    text-align: center;
+}
+
+.history-toggle {
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: var(--accent-color);
+    font-size: 12px;
+}
+
+.history-sub {
+    color: #888;
+}
+
+.history-delete {
+    padding: 2px 10px;
+    font-size: 12px;
+}
+
+.history-table .col-status {
+    text-align: center;
+    font-weight: bold;
+}
+
+.history-table .status-complete {
+    color: #28a745;
+}
+
+.history-table .status-partial {
+    color: #d68910;
+}
+
+.history-table .status-failed {
+    color: var(--danger-color);
+}
+
+.history-table .col-new.has-new {
+    color: #2f7bd9;
+    font-weight: bold;
+}
+
+.history-table .col-filter {
+    max-width: 260px;
+    overflow-wrap: anywhere;
+}
+
+.history-icon-btn {
+    margin-left: 6px;
+    padding: 0 4px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: var(--accent-color);
+    font-size: 13px;
+}
+
+.history-detail > td {
+    padding: 6px 8px 12px 36px;
+    background-color: var(--bg-color);
+}
+
+.history-posts {
+    background-color: var(--card-bg);
+    font-size: 13px;
+}
+
+.history-posts th {
+    background-color: var(--hover-color);
+}
+
+.history-posts .status-complete {
+    color: #28a745;
+}
+
+.history-posts .status-partial {
+    color: #d68910;
+}
+
+.history-posts .status-failed {
+    color: var(--danger-color);
+}
+
+.history-more {
+    margin-top: 8px;
 }
 
 /* 체크박스 그룹 */

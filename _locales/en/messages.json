@@ -13,6 +13,9 @@
     "message": "Save page",
     "description": "Below for settings.html"
   },
+  "context_menu_redownload": {
+    "message": "Re-download this post (ignore saved records)"
+  },
   "open_update_notes": {
     "message": "Open Update Notes"
   },
@@ -30,6 +33,9 @@
   },
   "options_skip_kemono_origin": {
     "message": "Don't download kemono-origin files as originals"
+  },
+  "options_skip_preview_only": {
+    "message": "If the original file can't be downloaded, skip it instead of saving the thumbnail"
   },
   "options_download_path": {
     "message": "Paths for file downloads"
@@ -176,6 +182,15 @@
   "help_skip_kemono_origin": {
     "message": "On pawchive, files brought over from kemono (origin: kemono) almost always fail to download as originals because kemono's file server is down.<ul><li><b>Enabled</b> - images are downloaded as previews (thumbnails), other files are skipped.</li><li><b>Disabled</b> - turn this off to download originals once kemono's file server is back.</li></ul>"
   },
+  "help_skip_preview_only": {
+    "message": "When on, files whose original can't be downloaded (the site only has a preview, or kemono-origin images while kemono's file server is down) are skipped instead of being saved as previews (thumbnails). A toast shows how many were skipped."
+  },
+  "options_erase_download_list": {
+    "message": "Remove finished downloads from the browser's download list"
+  },
+  "help_erase_download_list": {
+    "message": "When on, each file that downloaded successfully is removed from Firefox's download list (Library) right away. The file on disk is not touched. Useful for large batches that would otherwise fill the list. Skipping uses the extension's own record, so it is not affected."
+  },
   "help_base_path": {
     "message": "The first, general part of the path where downloaded files will be saved. Depending on the content type, the corresponding part from the fields below will be appended to it, thus forming the full path and file name for saving.<br/>Macros are supported. When downloading files, macros will be replaced with the current values according to their description in the table at the bottom of the page. Only <u>general macros</u> and <u>time macros</u> can be used in this field."
   },
@@ -227,11 +242,71 @@
   "update_notes_changes": {
     "message": "Changes"
   },
-  "update_notes_new": {
-    "message": "New"
+  "update_notes_v134_pages_title": {
+    "message": "Choose which pages to download for a creator"
   },
-  "update_notes_imp": {
-    "message": "Improvement"
+  "update_notes_v134_pages_desc": {
+    "message": "When you start a creator download you can now pick the pages. The prompt shows the current page number; enter that page or any page numbers and ranges (e.g. 1,3-5). Leave it empty to download all pages."
+  },
+  "update_notes_v134_skippreview_title": {
+    "message": "Option to skip files without an original"
+  },
+  "update_notes_v134_skippreview_desc": {
+    "message": "The new option \"If the original file can't be downloaded, skip it instead of saving the thumbnail\" (off by default) skips files that only have a preview instead of saving the thumbnail. If a post is left with only such files, the whole post is skipped: no folder and no text file are created."
+  },
+  "update_notes_v134_redownload_title": {
+    "message": "\"Re-download this post\" menu for posts"
+  },
+  "update_notes_v134_redownload_desc": {
+    "message": "A \"Re-download this post\" item was added to the right-click menu on post pages. It ignores the skip records and downloads that post again from scratch."
+  },
+  "update_notes_v134_clearrec_title": {
+    "message": "Delete download records per creator"
+  },
+  "update_notes_v134_clearrec_desc": {
+    "message": "A \"Delete this creator's download history\" item was added to the right-click menu on creator and post pages. On the settings page you can also paste a creator URL or service/id to delete only that creator's records."
+  },
+  "update_notes_v134_histtab_title": {
+    "message": "New \"Download history\" tab in settings"
+  },
+  "update_notes_v134_histtab_desc": {
+    "message": "See your records in a per-creator table (ID, platform, name, status icon, new-post indicator, last download, filter words, delete). ▶ expands a creator's posts (ID link, title, status, date, file count), and search and sorting are supported. The \"Check for new posts\" button checks every creator for new posts, trying the creator's own site first, then kemono.cr → pawchive.st → pawchive.pw."
+  },
+  "update_notes_v134_badges_title": {
+    "message": "Download status badges on creator lists"
+  },
+  "update_notes_v134_badges_desc": {
+    "message": "On the site's creator list, search and favorites pages, creators you have downloaded get a badge: ✓ all complete, ⚠ partially complete, ✕ has failures. A blue ● also appears when there are new posts since your last download (posts matching the filter words are not counted)."
+  },
+  "update_notes_v134_creatorwords_title": {
+    "message": "Per-creator exclude keywords"
+  },
+  "update_notes_v134_creatorwords_desc": {
+    "message": "The creator download prompt is now prefilled with that creator's own exclude keywords (or the global ones if none), and the words you confirm are saved for that creator. You can also edit them in the \"Download history\" tab."
+  },
+  "update_notes_v134_recordfmt_title": {
+    "message": "New format for skip records"
+  },
+  "update_notes_v134_recordfmt_desc": {
+    "message": "Records are now stored by post and file ID instead of the save path, so they survive changes to your path settings and take much less storage. Old records keep working, and the \"Migrate records to the new format\" button in settings converts them to the new format. It re-reads each post from the site, so it can take a while; it can be cancelled and resumed."
+  },
+  "update_notes_v134_histmode_title": {
+    "message": "\"Browser download history\" skip mode removed"
+  },
+  "update_notes_v134_histmode_desc": {
+    "message": "This mode has been removed and is switched to \"Use the extension's own record\" automatically. The record migration also imports files still present in Firefox's download list. The new option \"Remove finished downloads from the browser's download list\" (off by default) removes finished downloads from Firefox's download list (the files stay on disk). Enable it only after the migration is done."
+  },
+  "update_notes_v134_faster_title": {
+    "message": "Faster and lighter"
+  },
+  "update_notes_v134_faster_desc": {
+    "message": "Progress is now pushed from the background instead of being polled, and creator downloads prefetch the next post's data. Post and profile requests run in parallel, and storage reads were reduced. You can also download a single post while a creator download is running."
+  },
+  "update_notes_v134_leaks_title": {
+    "message": "Fixed leaked temporary URLs and stuck progress"
+  },
+  "update_notes_v134_leaks_desc": {
+    "message": "Fixed temporary text-file URLs that were never released, batches that never finished when a tab was closed, and several cases where progress got stuck."
   },
   "update_notes_v133_preview_title": {
     "message": "Files whose originals can't be downloaded are saved as previews"
@@ -463,8 +538,17 @@
   "button_close": {
     "message": "Close"
   },
+  "prompt_creator_pages": {
+    "message": "Enter the page numbers to download. Leave empty to download all pages.\ne.g. 3 / 1-5 / 2, 4, 7-9\nThe page you are viewing is page $1."
+  },
+  "prompt_creator_pages_invalid": {
+    "message": "Couldn't read the page numbers. Use only numbers of 1 or more and ranges (1-5), up to $1 pages at a time."
+  },
+  "prompt_creator_selected_pages": {
+    "message": "Selected pages: $1"
+  },
   "prompt_creator_exclude": {
-    "message": "Download $1 posts from this creator.\nPosts whose title contains any of the keywords below are skipped. Separate keywords with commas (,), or leave empty to download everything. (e.g. WIP, draft)"
+    "message": "Download $1 posts from this creator.\nPosts whose title contains any of the keywords below are skipped. Separate keywords with commas (,), or leave empty to download everything. (e.g. WIP, draft)\nThe words are saved for this creator."
   },
   "notify_creator_navigation": {
     "message": "You can move to other pages on the site while downloading. Closing or reloading the tab stops posts that have not started yet."
@@ -516,6 +600,12 @@
   },
   "notify_kemono_skipped_count": {
     "message": "$1 kemono files skipped"
+  },
+  "notify_preview_skipped_body": {
+    "message": "Files whose original can't be downloaded were skipped instead of saved as thumbnails."
+  },
+  "notify_preview_skipped_count": {
+    "message": "$1 files skipped (no original)"
   },
   "notify_preview_only_once": {
     "message": "Each reason is shown only once during this bulk download."
@@ -571,11 +661,8 @@
   "options_skip_record": {
     "message": "Use the extension's own record"
   },
-  "options_skip_history": {
-    "message": "Use the browser download history"
-  },
   "help_skip_downloaded": {
-    "message": "Skips files that were already downloaded when downloading again.<ul><li><b>Extension record</b>: the extension remembers each file it saved successfully (failed files are removed from the record). Works even if you clear the browser's download list, but files you deleted yourself are still skipped; clear the record below if needed.</li><li><b>Browser download history</b>: checks the browser's download list for a finished download with the same file name whose file still exists on disk. Deleted files are downloaded again, but clearing the browser's download list makes everything download again.</li></ul>"
+    "message": "Skips files that were already downloaded when downloading again, using the extension's own record. The extension remembers each file it saved successfully by post and server file (failed files are removed from the record), so skipping keeps working after you change the save path settings or clear the browser's download list. Files you deleted yourself are still skipped; clear the record below if needed.<br>The former <b>browser download history</b> option was removed and now uses the extension's record. To carry over what the browser's download list knows, run <b>Migrate records to the new format</b> below."
   },
   "options_clear_download_history": {
     "message": "Clear downloaded file history"
@@ -606,5 +693,206 @@
   },
   "status_post_failed": {
     "message": "Download failed"
+  },
+  "status_creator_summary": {
+    "message": "Complete: $1 · Some files failed: $2 · Failed: $3 · Last download: $4"
+  },
+  "status_creator_new": {
+    "message": "$1 new posts since the last download"
+  },
+  "context_menu_clear_creator": {
+    "message": "Delete this creator's download history"
+  },
+  "confirm_clear_creator": {
+    "message": "Delete the download history of $1?\n\nPost records: $2\nThis creator's file records are deleted too. Old-format file records that were not migrated are not linked to a creator and stay."
+  },
+  "notify_clear_creator_done": {
+    "message": "Deleted history of $1: $2 post records, $3 file records."
+  },
+  "notify_clear_creator_failed": {
+    "message": "Could not delete the creator's history."
+  },
+  "notify_clear_creator_invalid": {
+    "message": "Enter a creator URL (kemono.cr, pawchive.st, pawchive.pw) or \"service/user\"."
+  },
+  "options_clear_creator_label": {
+    "message": "Delete one creator's download history"
+  },
+  "options_clear_creator_button": {
+    "message": "Delete this creator's history"
+  },
+  "options_clear_creator_help": {
+    "message": "Removes the creator's post records and file records. Old-format file records (saved by older versions) are not linked to a creator unless they were migrated; run \"Migrate records to the new format\" first, or use \"Clear downloaded file history\" to remove everything."
+  },
+  "options_migrate_records": {
+    "message": "Migrate records to the new format"
+  },
+  "options_migrate_records_cancel": {
+    "message": "Stop migrating records"
+  },
+  "options_migrate_records_help": {
+    "message": "File records saved by older versions are keyed by save path, so they stop matching when you change the path settings and cannot be deleted per creator. Migration uses (or opens) a kemono.cr / pawchive tab, loads each post that has a post record from the site one by one (about 3 posts per second), rebuilds each file's save path with the current settings, and converts matching old records, and finished downloads still in the browser's download list, to the new format. Old records that matched are deleted at the end; the rest are kept and still used for skipping. Posts without a post record, or whose path settings changed after they were downloaded, cannot be matched. You can stop at any time and continue later."
+  },
+  "options_migration_legacy_hint": {
+    "message": "$1 file records are still in the old format. Run \"Migrate records to the new format\" to convert them."
+  },
+  "options_migration_state_running": {
+    "message": "Migrating records…"
+  },
+  "options_migration_state_done": {
+    "message": "Migration finished"
+  },
+  "options_migration_state_paused": {
+    "message": "Migration paused"
+  },
+  "options_migration_state_cancelled": {
+    "message": "Migration stopped"
+  },
+  "options_migration_state_error": {
+    "message": "Migration could not start"
+  },
+  "options_migration_error_no_posts": {
+    "message": "There are no post records to migrate."
+  },
+  "options_migration_error_no_tab": {
+    "message": "Could not open a kemono.cr tab. Open kemono.cr, pawchive.st or pawchive.pw and try again."
+  },
+  "notify_migration_starting": {
+    "message": "Preparing record migration…"
+  },
+  "notify_migration_progress": {
+    "message": "Migrating records $1/$2 · matched $3"
+  },
+  "notify_migration_finishing": {
+    "message": "Finishing record migration…"
+  },
+  "notify_migration_busy": {
+    "message": "Record migration is already running in another tab."
+  },
+  "notify_migration_failed_title": {
+    "message": "Record migration failed"
+  },
+  "notify_migration_stats": {
+    "message": "Posts $1/$2 · matched files $3 · new records $4 · old records removed $5 · posts not found $6 · failed $7"
+  },
+  "notify_migration_done_title": {
+    "message": "Record migration finished"
+  },
+  "notify_migration_cancelled_title": {
+    "message": "Record migration stopped"
+  },
+  "notify_migration_paused_title": {
+    "message": "Record migration paused"
+  },
+  "notify_migration_resume_hint": {
+    "message": "Click \"Migrate records to the new format\" in Settings again to continue where it stopped."
+  },
+  "tab_settings": {
+    "message": "Settings"
+  },
+  "tab_history": {
+    "message": "Download history"
+  },
+  "history_summary": {
+    "message": "Creators: $1 · Posts: $2 · File records: $3 · Old-format file records: $4"
+  },
+  "history_search_placeholder": {
+    "message": "Search by ID, platform or name"
+  },
+  "history_check_new": {
+    "message": "Check for new posts"
+  },
+  "history_check_cancel": {
+    "message": "Stop checking"
+  },
+  "history_check_progress": {
+    "message": "Checking for new posts… $1 / $2"
+  },
+  "history_check_done": {
+    "message": "Check finished: $1 of $2 creators checked, $3 with new posts, $4 failed"
+  },
+  "history_check_stopped": {
+    "message": "Check stopped: $1 of $2 creators checked, $3 with new posts, $4 failed"
+  },
+  "history_col_id": {
+    "message": "Creator ID"
+  },
+  "history_col_service": {
+    "message": "Platform"
+  },
+  "history_col_name": {
+    "message": "Name"
+  },
+  "history_col_status": {
+    "message": "Status"
+  },
+  "history_col_new": {
+    "message": "New posts"
+  },
+  "history_col_filter": {
+    "message": "Filter words"
+  },
+  "history_col_last": {
+    "message": "Last download"
+  },
+  "history_delete": {
+    "message": "Delete"
+  },
+  "history_toggle": {
+    "message": "Show or hide posts"
+  },
+  "history_empty": {
+    "message": "No download history yet."
+  },
+  "history_no_match": {
+    "message": "No creators match the search."
+  },
+  "history_new_unknown": {
+    "message": "Not checked yet, or the creator was downloaded or its filter words changed since the last check. Use \"Check for new posts\"."
+  },
+  "history_new_checked": {
+    "message": "Posts without a download record, published after the last download and not matching the filter words (among the newest 50). Checked: $1"
+  },
+  "history_filter_edit": {
+    "message": "Edit filter words"
+  },
+  "history_filter_reset": {
+    "message": "Remove this creator's words and use the default words"
+  },
+  "history_filter_default": {
+    "message": "No words set for this creator, so the default words (the last ones entered for a new creator) are used."
+  },
+  "history_filter_none": {
+    "message": "(none)"
+  },
+  "history_filter_prompt": {
+    "message": "Filter words for $1.\nPosts whose title contains any of these words are skipped in creator downloads and are not counted as new posts. Separate words with commas (,), or leave empty to filter nothing."
+  },
+  "history_post_id": {
+    "message": "Post ID"
+  },
+  "history_post_title": {
+    "message": "Title"
+  },
+  "history_post_status": {
+    "message": "Status"
+  },
+  "history_post_date": {
+    "message": "Date"
+  },
+  "history_post_files": {
+    "message": "File records"
+  },
+  "history_status_complete": {
+    "message": "Complete"
+  },
+  "history_status_partial": {
+    "message": "Partial"
+  },
+  "history_status_failed": {
+    "message": "Failed"
+  },
+  "history_show_more": {
+    "message": "Show more ($1 left)"
   }
 }

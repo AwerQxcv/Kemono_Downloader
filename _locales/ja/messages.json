@@ -13,6 +13,9 @@
     "message": "ページを保存",
     "description": "以下settings.html用"
   },
+  "context_menu_redownload": {
+    "message": "この投稿をもう一度保存(保存済みの記録を無視)"
+  },
   "open_update_notes": {
     "message": "アップデート内容の表示"
   },
@@ -30,6 +33,9 @@
   },
   "options_skip_kemono_origin": {
     "message": "kemono から取り込まれたファイルを元ファイルでダウンロードしない"
+  },
+  "options_skip_preview_only": {
+    "message": "元ファイルをダウンロードできないファイルは、サムネイルで保存せずスキップする"
   },
   "options_download_path": {
     "message": "保存先を設定"
@@ -176,6 +182,15 @@
   "help_skip_kemono_origin": {
     "message": "pawchive で kemono から取り込まれたファイル (origin: kemono) は、kemono のファイルサーバーが停止中のため元ファイルのダウンロードがほぼ必ず失敗します。<ul><li><b>有効</b> - 画像はプレビュー (サムネイル) でダウンロードし、それ以外のファイルはスキップします。</li><li><b>無効</b> - kemono のファイルサーバーが復旧したら、オフにして元ファイルでダウンロードします。</li></ul>"
   },
+  "help_skip_preview_only": {
+    "message": "有効にすると、元ファイルをダウンロードできないファイル (サイトにプレビューしかない場合や、kemono のファイルサーバー停止中の kemono 由来の画像) をプレビュー (サムネイル) で保存せずスキップします。スキップした件数は通知で表示されます。"
+  },
+  "options_erase_download_list": {
+    "message": "完了したファイルをブラウザのダウンロード一覧から消す"
+  },
+  "help_erase_download_list": {
+    "message": "有効にすると、ダウンロードに成功したファイルをすぐに Firefox のダウンロード一覧（ライブラリ）から消します。ディスク上のファイルはそのまま残ります。一括ダウンロードで一覧がいっぱいになるのを防げます。スキップは拡張機能の記録を使うため影響はありません。"
+  },
   "help_base_path": {
     "message": "ファイルがダウンロードされる保存先を指定します。<br/>保存先は「ぷラウザーの保存先」＋「基本保存先」＋「○○保存先」順で保存先が指定され、フォルダーの区分には「/」を使います。<br/>このマクロには<u>一般マクロ</u>と<u>時刻マクロ</u>を使用してください。"
   },
@@ -227,11 +242,71 @@
   "update_notes_changes": {
     "message": "変更内容"
   },
-  "update_notes_new": {
-    "message": "新機能"
+  "update_notes_v134_pages_title": {
+    "message": "作者一括ダウンロードでページを選択"
   },
-  "update_notes_imp": {
-    "message": "改善された機能"
+  "update_notes_v134_pages_desc": {
+    "message": "作者ページでダウンロードを開始すると、取得するページを選べます。入力欄には現在のページ番号が表示されます。現在のページや、ページ番号・範囲(例: 1,3-5)を入力してください。空欄の場合は全ページを取得します。"
+  },
+  "update_notes_v134_skippreview_title": {
+    "message": "原本を取得できないファイルをスキップするオプション"
+  },
+  "update_notes_v134_skippreview_desc": {
+    "message": "新しいオプション「元ファイルをダウンロードできないファイルは、サムネイルで保存せずスキップする」(初期値はオフ)をオンにすると、プレビューしかないファイルをサムネイルとして保存せずスキップします。投稿にそのようなファイルしか残らない場合は投稿全体をスキップし、フォルダもテキストファイルも作成しません。"
+  },
+  "update_notes_v134_redownload_title": {
+    "message": "投稿の「この投稿をもう一度保存」メニュー"
+  },
+  "update_notes_v134_redownload_desc": {
+    "message": "投稿ページの右クリックメニューに「この投稿をもう一度保存」を追加しました。スキップ記録を無視して、その投稿を最初からダウンロードし直します。"
+  },
+  "update_notes_v134_clearrec_title": {
+    "message": "作者単位でダウンロード記録を削除"
+  },
+  "update_notes_v134_clearrec_desc": {
+    "message": "作者ページ・投稿ページの右クリックメニューに「この作者のダウンロード履歴を削除」を追加しました。設定ページでも、作者のURLまたは service/id を貼り付けて、その作者の記録だけを削除できます。"
+  },
+  "update_notes_v134_histtab_title": {
+    "message": "設定に「ダウンロード履歴」タブを追加"
+  },
+  "update_notes_v134_histtab_desc": {
+    "message": "作者ごとの表で記録を確認できます(ID、プラットフォーム、名前、状態アイコン、新着表示、最終ダウンロード、除外キーワード、削除)。▶を押すとその作者の投稿(IDリンク、タイトル、状態、日付、ファイル数)が展開され、検索と並べ替えにも対応します。「新着を確認」ボタンは全作者の新着投稿を確認し、その作者のサイトを先に、続いて kemono.cr → pawchive.st → pawchive.pw の順に試します。"
+  },
+  "update_notes_v134_badges_title": {
+    "message": "作者一覧にダウンロード状況バッジを表示"
+  },
+  "update_notes_v134_badges_desc": {
+    "message": "サイトの作者一覧・検索・お気に入り画面で、ダウンロード済みの作者にバッジが付きます。✓は全て完了、⚠は一部のみ完了、✕は失敗ありを表します。前回のダウンロード以降に新着投稿があると青い●も表示されます(除外キーワードに一致する投稿は数えません)。"
+  },
+  "update_notes_v134_creatorwords_title": {
+    "message": "作者ごとの除外キーワード"
+  },
+  "update_notes_v134_creatorwords_desc": {
+    "message": "作者一括ダウンロードの入力欄には、その作者専用の除外キーワード(なければ全体設定のキーワード)があらかじめ入力され、確定したキーワードはその作者用に保存されます。「ダウンロード履歴」タブでも編集できます。"
+  },
+  "update_notes_v134_recordfmt_title": {
+    "message": "スキップ記録の形式を変更"
+  },
+  "update_notes_v134_recordfmt_desc": {
+    "message": "記録を保存パスではなく投稿とファイルのIDで保存するようになり、パス設定を変更しても記録が保たれ、保存容量も大幅に減りました。以前の記録もそのまま使え、設定の「記録を新形式に移行」ボタンで新形式に変換できます。各投稿をサイトから読み直すため時間がかかることがあり、中断して再開することもできます。"
+  },
+  "update_notes_v134_histmode_title": {
+    "message": "「ブラウザのダウンロード履歴」スキップ方式を廃止"
+  },
+  "update_notes_v134_histmode_desc": {
+    "message": "この方式は廃止され、「拡張機能の記録を使用」に自動で切り替わります。記録の移行では、Firefoxのダウンロード一覧に残っているファイルも取り込みます。新しいオプション「完了したファイルをブラウザのダウンロード一覧から消す」(初期値はオフ)をオンにすると、完了したダウンロードをFirefoxのダウンロード一覧から削除します(ファイルはそのまま残ります)。記録の移行が終わってからオンにすることをおすすめします。"
+  },
+  "update_notes_v134_faster_title": {
+    "message": "より高速・軽量に"
+  },
+  "update_notes_v134_faster_desc": {
+    "message": "進捗はポーリングではなくバックグラウンドから通知されるようになり、作者一括ダウンロードでは次の投稿のデータを先読みします。投稿とプロフィールのリクエストを並列化し、ストレージの読み込みも減らしました。また、作者一括ダウンロードの実行中でも単一の投稿をダウンロードできます。"
+  },
+  "update_notes_v134_leaks_title": {
+    "message": "一時URLのリークと進捗が止まる問題を修正"
+  },
+  "update_notes_v134_leaks_desc": {
+    "message": "解放されなかったテキストファイル用の一時URL、タブを閉じるとバッチが終わらなかった問題、その他進捗表示が止まったままになる複数のケースを修正しました。"
   },
   "update_notes_v133_preview_title": {
     "message": "元ファイルをダウンロードできないファイルはプレビュー画像でダウンロード"
@@ -463,8 +538,17 @@
   "button_close": {
     "message": "閉じる"
   },
+  "prompt_creator_pages": {
+    "message": "ダウンロードするページ番号を入力してください。空欄ならすべてのページをダウンロードします。\n例：3 / 1-5 / 2, 4, 7-9\n現在表示しているのは $1 ページ目です。"
+  },
+  "prompt_creator_pages_invalid": {
+    "message": "ページ番号を読み取れませんでした。1以上の数字と範囲（1-5）のみ入力でき、一度に最大 $1 ページまでダウンロードできます。"
+  },
+  "prompt_creator_selected_pages": {
+    "message": "選択したページ：$1"
+  },
   "prompt_creator_exclude": {
-    "message": "この作者の投稿 $1 件をダウンロードします。\nタイトルに次のキーワードを含む投稿はダウンロードしません。複数ある場合はカンマ（,）で区切り、空欄ならすべてダウンロードします。（例：WIP, 途中経過）"
+    "message": "この作者の投稿 $1 件をダウンロードします。\nタイトルに次のキーワードを含む投稿はダウンロードしません。複数ある場合はカンマ（,）で区切り、空欄ならすべてダウンロードします。（例：WIP, 途中経過）\n入力したキーワードはこの作者用に保存されます。"
   },
   "notify_creator_navigation": {
     "message": "ダウンロード中もサイト内の別のページに移動できます。タブを閉じたり再読み込みしたりすると、まだ始まっていない投稿はダウンロードされません。"
@@ -516,6 +600,12 @@
   },
   "notify_kemono_skipped_count": {
     "message": "スキップした kemono ファイル $1 件"
+  },
+  "notify_preview_skipped_body": {
+    "message": "元ファイルをダウンロードできないファイルは、サムネイルで保存せずスキップしました。"
+  },
+  "notify_preview_skipped_count": {
+    "message": "スキップしたファイル (元ファイルなし) $1 件"
   },
   "notify_preview_only_once": {
     "message": "理由ごとに、今回の一括ダウンロードで 1 回だけ表示されます。"
@@ -571,11 +661,8 @@
   "options_skip_record": {
     "message": "拡張機能の記録を使用"
   },
-  "options_skip_history": {
-    "message": "ブラウザのダウンロード履歴を使用"
-  },
   "help_skip_downloaded": {
-    "message": "再ダウンロード時に、すでにダウンロードしたファイルをスキップします。<ul><li><b>拡張機能の記録</b>：拡張機能が保存に成功したファイルを記憶します（失敗したファイルは記録から削除されます）。ブラウザのダウンロード一覧を消しても残りますが、自分で削除したファイルもスキップされるため、必要なら下のボタンで記録を消去してください。</li><li><b>ブラウザのダウンロード履歴</b>：ブラウザのダウンロード一覧から、同じファイル名で完了し、ファイルがディスクに残っている項目を探します。削除したファイルは再ダウンロードされますが、ダウンロード一覧を消すとすべて再ダウンロードされます。</li></ul>"
+    "message": "再ダウンロード時に、拡張機能の記録を使ってすでにダウンロードしたファイルをスキップします。拡張機能は保存に成功したファイルを投稿とサーバー上のファイルごとに記憶するため（失敗したファイルは記録から削除されます）、保存先の設定を変えたりブラウザのダウンロード一覧を消したりしてもスキップは続きます。自分で削除したファイルもスキップされるため、必要なら下のボタンで記録を消去してください。<br>以前の<b>ブラウザのダウンロード履歴</b>方式は廃止され、拡張機能の記録を使います。ダウンロード一覧の内容を記録に移すには、下の<b>記録を新形式に移行</b>を実行してください。"
   },
   "options_clear_download_history": {
     "message": "ダウンロード済み記録を消去"
@@ -606,5 +693,206 @@
   },
   "status_post_failed": {
     "message": "ダウンロード失敗"
+  },
+  "status_creator_summary": {
+    "message": "完了: $1 · 一部失敗: $2 · 失敗: $3 · 最終ダウンロード: $4"
+  },
+  "status_creator_new": {
+    "message": "前回のダウンロード以降の新しい投稿: $1 件"
+  },
+  "context_menu_clear_creator": {
+    "message": "この作者のダウンロード履歴を削除"
+  },
+  "confirm_clear_creator": {
+    "message": "$1 のダウンロード履歴を削除しますか？\n\n投稿の記録: $2 件\nこの作者のファイルの記録も削除されます。移行していない古い形式のファイルの記録は作者と結び付いていないため残ります。"
+  },
+  "notify_clear_creator_done": {
+    "message": "$1 の履歴を削除しました: 投稿の記録 $2 件、ファイルの記録 $3 件。"
+  },
+  "notify_clear_creator_failed": {
+    "message": "作者の履歴を削除できませんでした。"
+  },
+  "notify_clear_creator_invalid": {
+    "message": "作者のURL（kemono.cr, pawchive.st, pawchive.pw）または「service/user」を入力してください。"
+  },
+  "options_clear_creator_label": {
+    "message": "作者ひとりのダウンロード履歴を削除"
+  },
+  "options_clear_creator_button": {
+    "message": "この作者の履歴を削除"
+  },
+  "options_clear_creator_help": {
+    "message": "作者の投稿の記録とファイルの記録を削除します。古いバージョンが保存した古い形式のファイルの記録は、移行していなければ作者と結び付いていないため、先に「記録を新形式に移行」を実行するか、「ダウンロード済み記録を消去」ですべて削除してください。"
+  },
+  "options_migrate_records": {
+    "message": "記録を新形式に移行"
+  },
+  "options_migrate_records_cancel": {
+    "message": "記録の移行を停止"
+  },
+  "options_migrate_records_help": {
+    "message": "古いバージョンが保存したファイルの記録は保存先パスで管理されているため、パスの設定を変えると一致しなくなり、作者ごとの削除もできません。移行では kemono.cr / pawchive のタブを使い（なければ開き）、投稿の記録がある投稿をサイトから1件ずつ読み込み（毎秒約3件）、現在の設定で各ファイルの保存先パスを作り直して、一致する古い記録とブラウザのダウンロード一覧に残っている完了済みダウンロードを新形式に変換します。一致した古い記録は最後に削除し、それ以外はスキップ用にそのまま残します。投稿の記録がない投稿や、ダウンロード後にパスの設定を変えた投稿は一致させられません。いつでも停止して、後で続きから再開できます。"
+  },
+  "options_migration_legacy_hint": {
+    "message": "古い形式のファイルの記録が $1 件あります。「記録を新形式に移行」を実行して変換してください。"
+  },
+  "options_migration_state_running": {
+    "message": "記録を移行中…"
+  },
+  "options_migration_state_done": {
+    "message": "記録の移行が完了"
+  },
+  "options_migration_state_paused": {
+    "message": "記録の移行を一時停止"
+  },
+  "options_migration_state_cancelled": {
+    "message": "記録の移行を中止"
+  },
+  "options_migration_state_error": {
+    "message": "記録の移行を開始できませんでした"
+  },
+  "options_migration_error_no_posts": {
+    "message": "移行する投稿の記録がありません。"
+  },
+  "options_migration_error_no_tab": {
+    "message": "kemono.cr のタブを開けませんでした。kemono.cr、pawchive.st、pawchive.pw のいずれかを開いてからもう一度お試しください。"
+  },
+  "notify_migration_starting": {
+    "message": "記録の移行を準備中…"
+  },
+  "notify_migration_progress": {
+    "message": "記録を移行中 $1/$2 · 一致 $3"
+  },
+  "notify_migration_finishing": {
+    "message": "記録の移行を仕上げ中…"
+  },
+  "notify_migration_busy": {
+    "message": "別のタブで記録の移行がすでに実行中です。"
+  },
+  "notify_migration_failed_title": {
+    "message": "記録の移行に失敗しました"
+  },
+  "notify_migration_stats": {
+    "message": "投稿 $1/$2 · 一致したファイル $3 · 新しい記録 $4 · 削除した古い記録 $5 · 見つからない投稿 $6 · 失敗 $7"
+  },
+  "notify_migration_done_title": {
+    "message": "記録の移行が完了しました"
+  },
+  "notify_migration_cancelled_title": {
+    "message": "記録の移行を中止しました"
+  },
+  "notify_migration_paused_title": {
+    "message": "記録の移行を一時停止しました"
+  },
+  "notify_migration_resume_hint": {
+    "message": "設定の「記録を新形式に移行」をもう一度押すと、止まったところから続けます。"
+  },
+  "tab_settings": {
+    "message": "設定"
+  },
+  "tab_history": {
+    "message": "ダウンロード履歴"
+  },
+  "history_summary": {
+    "message": "作者 $1人 · 投稿 $2件 · ファイル記録 $3件 · 旧形式ファイル記録 $4件"
+  },
+  "history_search_placeholder": {
+    "message": "ID・プラットフォーム・名前で検索"
+  },
+  "history_check_new": {
+    "message": "新着を確認"
+  },
+  "history_check_cancel": {
+    "message": "確認を中止"
+  },
+  "history_check_progress": {
+    "message": "新着を確認中… $1 / $2"
+  },
+  "history_check_done": {
+    "message": "新着の確認が完了しました ($2人中$1人確認、新着あり $3人、失敗 $4人)"
+  },
+  "history_check_stopped": {
+    "message": "新着の確認を中止しました ($2人中$1人確認、新着あり $3人、失敗 $4人)"
+  },
+  "history_col_id": {
+    "message": "作者ID"
+  },
+  "history_col_service": {
+    "message": "プラットフォーム"
+  },
+  "history_col_name": {
+    "message": "作者名"
+  },
+  "history_col_status": {
+    "message": "状態"
+  },
+  "history_col_new": {
+    "message": "新着"
+  },
+  "history_col_filter": {
+    "message": "除外キーワード"
+  },
+  "history_col_last": {
+    "message": "最終ダウンロード日"
+  },
+  "history_delete": {
+    "message": "削除"
+  },
+  "history_toggle": {
+    "message": "投稿一覧を開く/閉じる"
+  },
+  "history_empty": {
+    "message": "ダウンロード履歴はありません。"
+  },
+  "history_no_match": {
+    "message": "該当する作者がいません。"
+  },
+  "history_new_unknown": {
+    "message": "まだ確認していないか、確認後に再ダウンロードしたか除外キーワードが変わりました。「新着を確認」を押してください。"
+  },
+  "history_new_checked": {
+    "message": "記録がなく、前回のダウンロード以降に公開され、除外キーワードに当たらない投稿の数 (最新50件中)。確認日時: $1"
+  },
+  "history_filter_edit": {
+    "message": "除外キーワードを編集"
+  },
+  "history_filter_reset": {
+    "message": "この作者のキーワードを削除して既定のキーワードを使う"
+  },
+  "history_filter_default": {
+    "message": "この作者のキーワードがないため、既定のキーワード (新しい作者のダウンロードで最後に入力したもの) を使います。"
+  },
+  "history_filter_none": {
+    "message": "(なし)"
+  },
+  "history_filter_prompt": {
+    "message": "$1 の除外キーワード\nタイトルにこれらのキーワードを含む投稿は、作者の一括ダウンロードでダウンロードせず、新着にも数えません。複数ある場合はカンマ（,）で区切り、空欄なら除外しません。"
+  },
+  "history_post_id": {
+    "message": "投稿ID"
+  },
+  "history_post_title": {
+    "message": "タイトル"
+  },
+  "history_post_status": {
+    "message": "状態"
+  },
+  "history_post_date": {
+    "message": "日時"
+  },
+  "history_post_files": {
+    "message": "ファイル記録数"
+  },
+  "history_status_complete": {
+    "message": "完了"
+  },
+  "history_status_partial": {
+    "message": "一部完了"
+  },
+  "history_status_failed": {
+    "message": "失敗"
+  },
+  "history_show_more": {
+    "message": "さらに表示 (残り$1件)"
   }
 }
